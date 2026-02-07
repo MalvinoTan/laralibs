@@ -29,6 +29,10 @@ class LaralibsServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__ . '/../../config/laralibs.php' => config_path('laralibs.php'),
             ], 'laralibs-main-config');
+
+            $this->publishes([
+                __DIR__ . '/../resources/lang' => resource_path('lang'),
+            ], 'laralibs-lang-responses');
         }
     }
 }
