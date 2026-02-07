@@ -1,0 +1,9 @@
+# IDE Folder
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# Composer Dependencies
+/vendor/

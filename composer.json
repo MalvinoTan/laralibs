@@ -1,0 +1,19 @@
+{
+    "name": "psi-mikroskil/laralibs",
+    "description": "Laravel Based Library for Internal Software Development",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "PsiMikroskil\\Laralibs\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Dhean Kasanda",
+            "email": "locked.kasanda@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {}
+}
