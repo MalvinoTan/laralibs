@@ -5,5 +5,8 @@
 /.vscode
 /.zed
 
+# Cache File
+/.phpunit.cache
+
 # Composer Dependencies
 /vendor/
