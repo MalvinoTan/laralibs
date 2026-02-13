@@ -6,7 +6,12 @@
     "autoload": {
         "psr-4": {
             "PsiMikroskil\\Laralibs\\": "src/"
-        }
+        },
+        "files": [
+            "./src/Helpers/general.php",
+            "./src/Helpers/filesystem.php",
+            "./src/Helpers/jwt.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
