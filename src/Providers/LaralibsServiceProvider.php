@@ -16,6 +16,9 @@ class LaralibsServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(
             __DIR__ . '/../../config/laralibs.php', 'laralibs'
         );
+        $this->mergeConfigFrom(
+            __DIR__ . '/../../config/repository.php', 'repository'
+        );
     }
 
     /**
@@ -28,7 +31,10 @@ class LaralibsServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__ . '/../../config/laralibs.php' => config_path('laralibs.php'),
-            ], 'laralibs-main-config');
+            ], 'laralibs-config-main');
+            $this->publishes([
+                __DIR__ . '/../../config/repository.php' => config_path('repository.php'),
+            ], 'laralibs-config-repository');
 
             $this->publishes([
                 __DIR__ . '/../resources/lang' => resource_path('lang'),

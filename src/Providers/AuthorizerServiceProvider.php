@@ -37,7 +37,7 @@ class AuthorizerServiceProvider extends ServiceProvider implements DeferrablePro
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__ . '/../../config/authorizer.php' => config_path('authorizer.php'),
-            ], 'laralibs-authorizer-config');
+            ], 'laralibs-config-authorizer');
         }
     }
 

@@ -39,7 +39,7 @@ class LdapServiceProvider extends ServiceProvider implements DeferrableProvider
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__ . '/../../config/ldap.php' => config_path('ldap.php'),
-            ], 'laralibs-ldap-config');
+            ], 'laralibs-config-ldap');
         }
     }
 
