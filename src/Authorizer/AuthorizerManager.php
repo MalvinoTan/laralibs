@@ -5,6 +5,7 @@ namespace PsiMikroskil\Laralibs\Authorizer;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Support\Manager;
 use PsiMikroskil\Laralibs\Authorizer\Drivers\DatabaseDriver;
+use PsiMikroskil\Laralibs\Authorizer\Drivers\RemoteDriver;
 
 /**
  * Authorizer
@@ -26,6 +27,16 @@ class AuthorizerManager extends Manager
     {
         return $this->container->make(DatabaseDriver::class, [
             'driver_configuration' => $this->config->get('authorizer.drivers.database', [])
+        ]);
+    }
+
+    /**
+     * @throws BindingResolutionException
+     */
+    public function createRemoteDriver(): RemoteDriver
+    {
+        return $this->container->make(RemoteDriver::class, [
+            'driver_configuration' => $this->config->get('authorizer.drivers.remote', [])
         ]);
     }
 }
