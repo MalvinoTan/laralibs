@@ -10,7 +10,8 @@
         "files": [
             "./src/Helpers/general.php",
             "./src/Helpers/filesystem.php",
-            "./src/Helpers/jwt.php"
+            "./src/Helpers/jwt.php",
+            "./src/Helpers/mail.php"
         ]
     },
     "autoload-dev": {
