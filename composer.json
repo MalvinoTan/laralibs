@@ -32,6 +32,7 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5",
-        "ext-ldap": "*"
+        "ext-ldap": "*",
+        "socialiteproviders/manager": "^4.8"
     }
 }
