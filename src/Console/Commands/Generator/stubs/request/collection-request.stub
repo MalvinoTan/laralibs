@@ -1,0 +1,20 @@
+<?php
+
+namespace {{ namespace }};
+
+use PsiMikroskil\Laralibs\Http\CollectionRequest;
+
+class {{ class }} extends CollectionRequest
+{
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules(): array
+    {
+        return [
+            // Todo: Add validation rule here
+        ];
+    }
+}

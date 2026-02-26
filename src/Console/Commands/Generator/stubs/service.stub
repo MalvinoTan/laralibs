@@ -1,0 +1,13 @@
+<?php
+
+namespace {{ namespace }};
+
+use PsiMikroskil\Laralibs\Http\Request;
+
+class {{ class }}
+{
+    public function handle(Request $request): mixed
+    {
+        // Todo: Insert service implementation here
+    }
+}

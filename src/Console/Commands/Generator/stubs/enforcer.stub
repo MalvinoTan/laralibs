@@ -1,0 +1,20 @@
+<?php
+
+namespace {{ namespace }};
+
+use PsiMikroskil\Laralibs\Http\Contracts\RequestEnforcer;
+use PsiMikroskil\Laralibs\Http\Request;
+
+class {{ class }} implements RequestEnforcer
+{
+    /**
+     * Determine if the incoming request is allowed to proceed.
+     *
+     * @param Request $request The incoming HTTP request.
+     * @return bool Returns `true` if the user is authorized, `false` otherwise.
+     */
+    public function handle(Request $request): bool
+    {
+        return true;
+    }
+}

@@ -1,0 +1,23 @@
+<?php
+
+namespace {{ namespace }};
+
+use PsiMikroskil\Laralibs\Http\CollectionRequest;
+use PsiMikroskil\Laralibs\Http\Traits\ApiRequest;
+
+class {{ class }} extends CollectionRequest
+{
+    use ApiRequest;
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules(): array
+    {
+        return [
+            // Todo: Add validation rule here
+        ];
+    }
+}

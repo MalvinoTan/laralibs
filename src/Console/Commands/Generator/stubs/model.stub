@@ -1,0 +1,34 @@
+<?php
+
+namespace {{ namespace }};
+
+use PsiMikroskil\Laralibs\Database\ModelWithTimeStamp;
+
+/**
+ * @property int $id
+ * @property string $waktu_buat
+ * @property string $waktu_ubah
+ */
+class {{ class }} extends ModelWithTimeStamp
+{
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = '';
+
+    /**
+     * @var array
+     */
+    protected $fillable = [
+        // Todo: Add fillable field
+    ];
+
+    /**
+     * The connection name for the model.
+     *
+     * @var string
+     */
+    protected $connection = '';
+}

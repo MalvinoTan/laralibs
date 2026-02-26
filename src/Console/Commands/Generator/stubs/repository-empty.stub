@@ -1,0 +1,10 @@
+<?php
+
+namespace {{ namespace }};
+
+use PsiMikroskil\Laralibs\Database\Repository;
+
+class {{ class }} extends Repository
+{
+    // Todo: Add your repository logic here
+}

@@ -3,6 +3,11 @@
 namespace PsiMikroskil\Laralibs\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use PsiMikroskil\Laralibs\Console\Commands\Generator\CreateEnforcerCommand;
+use PsiMikroskil\Laralibs\Console\Commands\Generator\CreateModelCommand;
+use PsiMikroskil\Laralibs\Console\Commands\Generator\CreateRepositoryCommand;
+use PsiMikroskil\Laralibs\Console\Commands\Generator\CreateRequestCommand;
+use PsiMikroskil\Laralibs\Console\Commands\Generator\CreateServiceCommand;
 
 class LaralibsServiceProvider extends ServiceProvider
 {
@@ -39,6 +44,14 @@ class LaralibsServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__ . '/../resources/lang' => resource_path('lang'),
             ], 'laralibs-lang-responses');
+
+            $this->commands([
+                CreateRepositoryCommand::class,
+                CreateModelCommand::class,
+                CreateEnforcerCommand::class,
+                CreateRequestCommand::class,
+                CreateServiceCommand::class
+            ]);
         }
     }
 }
