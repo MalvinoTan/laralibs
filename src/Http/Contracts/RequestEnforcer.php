@@ -8,7 +8,7 @@ use PsiMikroskil\Laralibs\Http\Request;
 
 abstract class RequestEnforcer
 {
-    protected AuthorizableUser $user;
+    protected ?AuthorizableUser $user;
 
     abstract public function handle(Request $request): bool;
 
