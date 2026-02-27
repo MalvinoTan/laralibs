@@ -2,6 +2,7 @@
 
 namespace PsiMikroskil\Laralibs\Authorizer\Facades;
 
+use Illuminate\Support\Facades\Facade;
 use PsiMikroskil\Laralibs\Authorizer\AuthorizerManager;
 use PsiMikroskil\Laralibs\Authorizer\Contracts\AuthorizerDriver;
 
@@ -23,7 +24,7 @@ use PsiMikroskil\Laralibs\Authorizer\Contracts\AuthorizerDriver;
  *
  * @version 2.0
  */
-class Authorizer
+class Authorizer extends Facade
 {
     /**
      * Get the registered name of the component.
