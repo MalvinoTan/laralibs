@@ -48,7 +48,7 @@ class DatabaseDriver extends AuthorizerDriver
     {
         $connection_name = $this->driver_configuration['connection_name'] ?? config('database.default');
 
-        $peran_individu_repository = new PeranIndividuRepository($connection_name);
+        $peran_individu_repository = new PeranIndividuRepository('user_roles');
         $user_permission_repository = new UserPermissionRepository($connection_name);
         $user_prohibition_repository = new UserProhibitionRepository($connection_name);
         $role_permission_repository = new RolePermissionRepository($connection_name);
