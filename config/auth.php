@@ -1,5 +1,6 @@
 <?php
 
+use PsiMikroskil\Laralibs\Auth\Models\MisoAccessToken;
 use PsiMikroskil\Laralibs\Auth\Models\User;
 
 return [
@@ -15,6 +16,9 @@ return [
     'providers' => [
         'jwt' => [
             'model' => User::class,
+        ],
+        'miso_access_token' => [
+            'model' => MisoAccessToken::class,
         ]
     ]
 ];
