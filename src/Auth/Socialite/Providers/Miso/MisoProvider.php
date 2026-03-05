@@ -4,6 +4,7 @@ namespace PsiMikroskil\Laralibs\Auth\Socialite\Providers\Miso;
 
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Two\User;
 use SocialiteProviders\Manager\OAuth2\AbstractProvider;
@@ -22,7 +23,7 @@ class MisoProvider extends AbstractProvider
      *
      * @var bool
      */
-    protected $usesPKCE = false;
+    protected $usesPKCE = true;
 
     /**
      * Determine if the provider is operating with state.
@@ -64,9 +65,12 @@ class MisoProvider extends AbstractProvider
             return $config;
         }
 
-        $response = $this->getHttpClient()->get($this->getMisoOpenIDConfigurationURI());
+        $cache_store = $config('services.miso.cache.store');
+        return Cache::store($cache_store)->rememberForever('miso-openid-configuration', function () {
+            $response = $this->getHttpClient()->get($this->getMisoOpenIDConfigurationURI());
 
-        return $config = json_decode((string)$response->getBody(), true);
+            return json_decode((string)$response->getBody(), true);
+        });
     }
 
     /**
