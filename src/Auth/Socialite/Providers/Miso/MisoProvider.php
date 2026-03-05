@@ -4,8 +4,9 @@ namespace PsiMikroskil\Laralibs\Auth\Socialite\Providers\Miso;
 
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Support\Arr;
-use Laravel\Socialite\Two\AbstractProvider;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Two\User;
+use SocialiteProviders\Manager\OAuth2\AbstractProvider;
 
 class MisoProvider extends AbstractProvider
 {
@@ -15,6 +16,23 @@ class MisoProvider extends AbstractProvider
      * @var array
      */
     protected $scopes = ['openid', 'profile', 'email'];
+
+    /**
+     * Indicates if PKCE should be used.
+     *
+     * @var bool
+     */
+    protected $usesPKCE = false;
+
+    /**
+     * Determine if the provider is operating with state.
+     *
+     * @return bool
+     */
+    protected function usesState(): bool
+    {
+        return true;
+    }
 
     /**
      * The separating character for the requested scopes.
@@ -62,6 +80,31 @@ class MisoProvider extends AbstractProvider
             $config['authorization_endpoint'],
             $state
         );
+    }
+
+    /**
+     * Get the GET parameters for the code request.
+     *
+     * @param string|null $state
+     * @return array
+     */
+    protected function getCodeFields($state = null): array
+    {
+        $this->request->session()->put('nonce', Str::random());
+        $nonce = $this->request->session()->get('nonce');
+
+        $fields = [
+            'client_id' => $this->clientId,
+            'redirect_uri' => $this->redirectUrl,
+            'scope' => $this->formatScopes($this->getScopes(), $this->scopeSeparator),
+            'response_type' => 'code',
+            'nonce' => $nonce,
+            'state' => $state,
+            'code_challenge' => $this->getCodeChallenge(),
+            'code_challenge_method' => $this->getCodeChallengeMethod()
+        ];
+
+        return array_merge($fields, $this->parameters);
     }
 
     /**
