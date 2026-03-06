@@ -65,7 +65,7 @@ class MisoProvider extends AbstractProvider
             return $config;
         }
 
-        $cache_store = $config('services.miso.cache.store');
+        $cache_store = config('services.miso.cache.store');
         return Cache::store($cache_store)->rememberForever('miso-openid-configuration', function () {
             $response = $this->getHttpClient()->get($this->getMisoOpenIDConfigurationURI());
 
