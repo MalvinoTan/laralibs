@@ -19,6 +19,10 @@ class PeranIndividuRepository extends Repository
 
     public function findAllRoleDescendantIds(array $roles, string $auth_connection_name = 'auth'): array
     {
+        if (empty($roles)) {
+            return [];
+        }
+
         $placeholders = implode(',', array_fill(0, count($roles), '?'));
         $connection_name = $this->getDefaultConnectionName();
 
