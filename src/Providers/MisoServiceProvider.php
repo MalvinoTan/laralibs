@@ -37,7 +37,9 @@ class MisoServiceProvider extends ServiceProvider
         }
 
         Auth::provider('miso_access_token', function () {
-            return new MisoAccessTokenUserProvider();
+            return new MisoAccessTokenUserProvider(
+                config('services.miso.client_id', config('authorizer.client_id'))
+            );
         });
     }
 }

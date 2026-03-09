@@ -11,6 +11,7 @@ use Tymon\JWTAuth\JWTGuard;
 class MisoAccessTokenUserProvider extends EmptyUserProvider
 {
     public function __construct(
+        protected string $client_id,
         protected string $guard_name = 'access_token'
     )
     {
@@ -36,7 +37,7 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
 
         $token_client_id = $this->normalizeTokenClientId($token_client_id);
 
-        if (!$id_user_account || !$id_individu || empty($token_client_id) || !$scope || strlen($scope) == 0) return null;
+        if (!$id_user_account || !$id_individu || empty($token_client_id) || !in_array($this->client_id, $token_client_id) || !$scope || strlen($scope) == 0) return null;
 
         if (!(new UserAccountRepository())->validateIdUserAccountAndIdIndividu($id_user_account, $id_individu)) {
             return null;
