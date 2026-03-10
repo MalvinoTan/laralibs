@@ -12,7 +12,8 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
 {
     public function __construct(
         protected string $client_id,
-        protected string $guard_name = 'access_token'
+        protected string $guard_name = 'access_token',
+        protected bool   $shouldValidateUser = false
     )
     {
     }
@@ -39,8 +40,10 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
 
         if (!$id_user_account || !$id_individu || empty($token_client_id) || !in_array($this->client_id, $token_client_id) || !$scope || strlen($scope) == 0) return null;
 
-        if (!(new UserAccountRepository())->validateIdUserAccountAndIdIndividu($id_user_account, $id_individu)) {
-            return null;
+        if ($this->shouldValidateUser) {
+            if (!(new UserAccountRepository())->validateIdUserAccountAndIdIndividu($id_user_account, $id_individu)) {
+                return null;
+            }
         }
 
         return app()->make('miso_access_token_model', [
