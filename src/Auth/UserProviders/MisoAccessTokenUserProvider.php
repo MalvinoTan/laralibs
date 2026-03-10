@@ -59,14 +59,14 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
 
     protected function normalizeTokenClientId(string|null|array $token_client_id): array
     {
-        if (is_array($token_client_id)) {
-            return $token_client_id;
-        } else {
+        if (!is_array($token_client_id)) {
             if (!$token_client_id) {
                 return [];
             } else {
-                return [$token_client_id];
+                $token_client_id = [$token_client_id];
             }
         }
+
+        return explode(' ', $token_client_id);
     }
 }
