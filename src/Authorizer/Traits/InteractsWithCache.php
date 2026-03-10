@@ -14,6 +14,25 @@ trait InteractsWithCache
         return true;
     }
 
+    /**
+     * @param Closure(): AuthorizerUserData $closure
+     */
+    protected function remember(string $user_id, string $client_id, Closure $closure): AuthorizerUserData|array
+    {
+        return $this->getCacheInstance()
+            ->tags($this->resolveCacheTags())
+            ->remember(
+                $this->resolveCacheKey($user_id, $client_id),
+                $this->resolveCacheTtl(),
+                $closure
+            );
+    }
+
+    protected function getCacheInstance(): Repository
+    {
+        return Cache::driver(config('authorizer.cache.driver'));
+    }
+
     protected function resolveCacheTags(): array
     {
         return config('authorizer.cache.tags', ['authorizer']);
@@ -27,25 +46,6 @@ trait InteractsWithCache
     protected function resolveCacheTtl(): int
     {
         return config('authorizer.cache.ttl', 604800);
-    }
-
-    protected function getCacheInstance(): Repository
-    {
-        return Cache::driver(config('authorizer.cache.driver'));
-    }
-
-    /**
-     * @param Closure(): AuthorizerUserData $closure
-     */
-    protected function remember(string $user_id, string $client_id, Closure $closure): AuthorizerUserData
-    {
-        return $this->getCacheInstance()
-            ->tags($this->resolveCacheTags())
-            ->remember(
-                $this->resolveCacheKey($user_id, $client_id),
-                $this->resolveCacheTtl(),
-                $closure
-            );
     }
 
     protected function forget(?string $user_id = null, ?string $client_id = null): void
