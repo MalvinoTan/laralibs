@@ -67,6 +67,6 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
             }
         }
 
-        return explode(' ', $token_client_id);
+        return explode(' ', $token_client_id[0]);
     }
 }
