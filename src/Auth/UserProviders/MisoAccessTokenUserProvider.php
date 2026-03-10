@@ -12,7 +12,7 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
 {
     public function __construct(
         protected string $client_id,
-        protected string $guard_name = 'access_token',
+        protected string $guard_name = 'miso_access_token',
         protected bool   $shouldValidateUser = false
     )
     {
