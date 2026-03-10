@@ -5,6 +5,7 @@ namespace PsiMikroskil\Laralibs\Authorizer\Facades;
 use Illuminate\Support\Facades\Facade;
 use PsiMikroskil\Laralibs\Authorizer\AuthorizerManager;
 use PsiMikroskil\Laralibs\Authorizer\Contracts\AuthorizerDriver;
+use PsiMikroskil\Laralibs\Authorizer\DataTransferObjects\AuthorizerUserData;
 
 /**
  * Authorizer
@@ -18,6 +19,7 @@ use PsiMikroskil\Laralibs\Authorizer\Contracts\AuthorizerDriver;
  * @method static array getUserRoles(string $id_user, ?string $client_id = null)
  * @method static bool supportsCache()
  * @method static void clearCache(?string $id_user = null, ?string $client_id = null)
+ * @method static AuthorizerUserData getUserData(string $user_id, string $client_id):
  *
  * @see AuthorizerManager
  * @see AuthorizerDriver
