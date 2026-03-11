@@ -2,12 +2,12 @@
 
 namespace PsiMikroskil\Laralibs\Database\Models\Auth;
 
-use App\Models\UserRoles\Individu;
-use App\Models\UserRoles\TipeIndividu;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use PsiMikroskil\Laralibs\Database\Models\UserRoles\Individu;
+use PsiMikroskil\Laralibs\Database\Models\UserRoles\TipeIndividu;
 use PsiMikroskil\Laralibs\Database\ModelWithTimeStamp;
 
 /**
