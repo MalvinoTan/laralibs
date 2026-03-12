@@ -42,7 +42,7 @@ class LaralibsServiceProvider extends ServiceProvider
             ], 'laralibs-config-repository');
 
             $this->publishes([
-                __DIR__ . '/../resources/lang' => resource_path('lang'),
+                __DIR__ . '/../../resources/lang' => resource_path('lang'),
             ], 'laralibs-lang-responses');
 
             $this->commands([
