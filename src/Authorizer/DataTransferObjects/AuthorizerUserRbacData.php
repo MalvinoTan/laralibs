@@ -22,6 +22,14 @@ final readonly class AuthorizerUserRbacData
         return new self($data['roles'], $data['permissions']);
     }
 
+    public function toArray(): array
+    {
+        return [
+            'roles' => $this->roles,
+            'permissions' => $this->permissions
+        ];
+    }
+
     public function getRoles(): array
     {
         return $this->roles;

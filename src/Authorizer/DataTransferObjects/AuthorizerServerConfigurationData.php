@@ -20,4 +20,12 @@ final readonly class AuthorizerServerConfigurationData
     {
         return $this->user_account_uri ?? null;
     }
+
+    public function toArray(): array
+    {
+        return [
+            'user_rbac_uri' => $this->user_rbac_uri,
+            'user_account_uri' => $this->user_account_uri,
+        ];
+    }
 }

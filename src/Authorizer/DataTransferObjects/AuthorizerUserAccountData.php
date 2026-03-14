@@ -37,6 +37,16 @@ final readonly class AuthorizerUserAccountData
         );
     }
 
+    public function toArray(): array
+    {
+        return [
+            'id_user_account' => $this->id_user_account,
+            'id_individu' => $this->id_individu,
+            'username_miso' => $this->username_miso,
+            'email_outlook' => $this->email_outlook
+        ];
+    }
+
     public function getIdUserAccount(): ?int
     {
         return $this->id_user_account ?? null;
@@ -47,12 +57,12 @@ final readonly class AuthorizerUserAccountData
         return $this->id_individu ?? null;
     }
 
-    protected function getUsernameMiso(): ?string
+    public function getUsernameMiso(): ?string
     {
         return $this->username_miso ?? null;
     }
 
-    protected function getEmailOutlook(): ?string
+    public function getEmailOutlook(): ?string
     {
         return $this->email_outlook ?? null;
     }
