@@ -11,12 +11,12 @@ final readonly class AuthorizerServerConfigurationData
     {
     }
 
-    public function getUserRbacDataURI(): ?int
+    public function getUserRbacDataURI(): ?string
     {
         return $this->user_rbac_uri ?? null;
     }
 
-    public function getUserAccountDataURI(): ?int
+    public function getUserAccountDataURI(): ?string
     {
         return $this->user_account_uri ?? null;
     }
