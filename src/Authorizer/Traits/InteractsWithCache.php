@@ -5,7 +5,6 @@ namespace PsiMikroskil\Laralibs\Authorizer\Traits;
 use Closure;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\Facades\Cache;
-use PsiMikroskil\Laralibs\Authorizer\DataTransferObjects\AuthorizerUserData;
 
 trait InteractsWithCache
 {
@@ -14,15 +13,12 @@ trait InteractsWithCache
         return true;
     }
 
-    /**
-     * @param Closure(): AuthorizerUserData $closure
-     */
-    protected function remember(string $user_id, string $client_id, Closure $closure): AuthorizerUserData|array
+    protected function rememberUserRbacData(string $user_id, string $client_id, Closure $closure): array
     {
         return $this->getCacheInstance()
             ->tags($this->resolveCacheTags())
             ->remember(
-                $this->resolveCacheKey($user_id, $client_id),
+                $this->resolveUserRbacCacheKey($user_id, $client_id),
                 $this->resolveCacheTtl(),
                 $closure
             );
@@ -38,9 +34,9 @@ trait InteractsWithCache
         return config('authorizer.cache.tags', ['authorizer']);
     }
 
-    protected function resolveCacheKey(string $user_id, string $client_id): string
+    protected function resolveUserRbacCacheKey(string $user_id, string $client_id): string
     {
-        return "authorizer:user:$user_id:$client_id";
+        return "authorizer:user:$user_id::rbac:$client_id";
     }
 
     protected function resolveCacheTtl(): int
@@ -48,12 +44,29 @@ trait InteractsWithCache
         return config('authorizer.cache.ttl', 604800);
     }
 
+    protected function rememberUserAccountData(string $user_id, Closure $closure): array
+    {
+        return $this->getCacheInstance()
+            ->tags($this->resolveCacheTags())
+            ->remember(
+                $this->resolveUserAccountCacheKey($user_id),
+                $this->resolveCacheTtl(),
+                $closure
+            );
+    }
+
+    protected function resolveUserAccountCacheKey(string $user_id): string
+    {
+        return "authorizer:user:$user_id:account";
+    }
+
     protected function forget(?string $user_id = null, ?string $client_id = null): void
     {
         if (!$client_id) $client_id = $this->resolveDefaultClientId();
 
         if ($client_id && $user_id) {
-            $this->getCacheInstance()->forget($this->resolveCacheKey($user_id, $client_id));
+            $this->getCacheInstance()->forget($this->resolveUserRbacCacheKey($user_id, $client_id));
+            $this->getCacheInstance()->forget($this->resolveUserAccountCacheKey($user_id));
         } else {
             $this->getCacheInstance()->tags($this->resolveCacheTags())->flush();
         }

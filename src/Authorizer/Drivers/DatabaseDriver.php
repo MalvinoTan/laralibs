@@ -2,10 +2,13 @@
 
 namespace PsiMikroskil\Laralibs\Authorizer\Drivers;
 
+use Exception;
 use PsiMikroskil\Laralibs\Authorizer\Contracts\AuthorizerDriver;
-use PsiMikroskil\Laralibs\Authorizer\DataTransferObjects\AuthorizerUserData;
+use PsiMikroskil\Laralibs\Authorizer\DataTransferObjects\AuthorizerUserAccountData;
+use PsiMikroskil\Laralibs\Authorizer\DataTransferObjects\AuthorizerUserRbacData;
 use PsiMikroskil\Laralibs\Authorizer\Traits\InteractsWithCache;
 use PsiMikroskil\Laralibs\Authorizer\Traits\InteractsWithInMemoryStorage;
+use PsiMikroskil\Laralibs\Database\Models\Auth\UserAccount;
 use PsiMikroskil\Laralibs\Database\Repositories\Auth\RolePermissionRepository;
 use PsiMikroskil\Laralibs\Database\Repositories\Auth\RoleProhibitionRepository;
 use PsiMikroskil\Laralibs\Database\Repositories\Auth\UserPermissionRepository;
@@ -20,31 +23,31 @@ class DatabaseDriver extends AuthorizerDriver
     {
     }
 
-    public function getUserData(string $user_id, string $client_id): AuthorizerUserData
+    /**
+     * @throws \PsiMikroskil\Laralibs\Exception\Exception
+     */
+    public function getUserRbacData(string $user_id, string $client_id): AuthorizerUserRbacData
     {
         $enable_cache = config('authorizer.cache.enabled');
 
-        if ($this->isUserDataStoredOnMemory($user_id, $client_id)) {
-            $results = $this->getUserDataFromMemoryStorage($user_id, $client_id);
+        if ($this->isMemoryStorageEnabled() && $this->getInMemoryStorageInstance()->rbacDataStored($user_id, $client_id)) {
+            $results = $this->getInMemoryStorageInstance()->getUserRbacData($user_id, $client_id);
         } else {
             if ($enable_cache) {
-                $results = $this->remember($user_id, $client_id, fn() => $this->fetchFromDatabase($user_id, $client_id));
+                $results = $this->rememberUserRbacData($user_id, $client_id, fn() => $this->fetchUserRbacData($user_id, $client_id));
             } else {
-                $results = $this->fetchFromDatabase($user_id, $client_id);
+                $results = $this->fetchUserRbacData($user_id, $client_id);
             }
 
             if ($this->isMemoryStorageEnabled()) {
-                $this->storeUserDataOnMemoryStorage($user_id, $client_id, $results);
+                $this->getInMemoryStorageInstance()->storeRbacData($user_id, $client_id, $results);
             }
         }
 
-        return new AuthorizerUserData(
-            $results['roles'],
-            $results['permissions'],
-        );
+        return AuthorizerUserRbacData::fromArray($results);
     }
 
-    protected function fetchFromDatabase(string $user_id, string $client_id): array
+    protected function fetchUserRbacData(string $user_id, string $client_id): array
     {
         $connection_name = $this->driver_configuration['connection_name'] ?? config('database.default');
 
@@ -92,11 +95,43 @@ class DatabaseDriver extends AuthorizerDriver
     }
 
     /**
-     * @inheritDoc
+     * @throws Exception
      */
+    public function getUserAccountData(string $user_id): ?AuthorizerUserAccountData
+    {
+        $enable_cache = config('authorizer.cache.enabled');
+
+        if ($this->isMemoryStorageEnabled() && $this->getInMemoryStorageInstance()->accountDataStored($user_id)) {
+            $results = $this->getInMemoryStorageInstance()->getUserAccountData($user_id);
+        } else {
+            if ($enable_cache) {
+                $results = $this->rememberUserAccountData($user_id, fn() => $this->fetchUserAccountData($user_id));
+            } else {
+                $results = $this->fetchUserAccountData($user_id);
+            }
+
+            if ($this->isMemoryStorageEnabled()) {
+                $this->getInMemoryStorageInstance()->storeAccountData($user_id, $results);
+            }
+        }
+
+        if (!is_array($results)) {
+            return null;
+        }
+
+        return AuthorizerUserAccountData::fromArray($results);
+    }
+
+    protected function fetchUserAccountData(string $user_id): ?array
+    {
+        $user_data = UserAccount::find($user_id);
+
+        return $user_data?->toArray();
+    }
+
     public function clearCache(?string $user_id = null, ?string $client_id = null): void
     {
-        $this->flushMemoryStorage();
+        $this->getInMemoryStorageInstance()->flush();
 
         parent::clearCache($user_id, $client_id);
     }
