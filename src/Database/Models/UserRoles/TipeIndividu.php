@@ -77,4 +77,13 @@ class TipeIndividu extends ModelWithTimeStamp
     {
         return $this->belongsToMany(TipeIndividu::class, 'auth.role_hierarchy', 'id_parent', 'id_child');
     }
+
+    public function allChild(): Collection
+    {
+        $children = $this->child()->get();
+
+        return $children->flatMap(function ($child) {
+            return collect([$child])->merge($child->allChild());
+        })->unique('id')->values();
+    }
 }
