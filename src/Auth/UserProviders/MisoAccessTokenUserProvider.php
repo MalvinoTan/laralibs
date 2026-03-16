@@ -5,7 +5,7 @@ namespace PsiMikroskil\Laralibs\Auth\UserProviders;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use PsiMikroskil\Laralibs\Auth\Auth;
-use PsiMikroskil\Laralibs\Database\Repositories\Auth\UserAccountRepository;
+use PsiMikroskil\Laralibs\Authorizer\Facades\Authorizer;
 use Tymon\JWTAuth\JWTGuard;
 
 class MisoAccessTokenUserProvider extends EmptyUserProvider
@@ -13,7 +13,7 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
     public function __construct(
         protected string $client_id,
         protected string $guard_name = 'miso_access_token',
-        protected bool   $shouldValidateUser = false
+        protected bool   $shouldValidateUser = true
     )
     {
     }
@@ -41,7 +41,7 @@ class MisoAccessTokenUserProvider extends EmptyUserProvider
         if (!$id_user_account || !$id_individu || empty($token_client_id) || !in_array($this->client_id, $token_client_id) || !$scope || strlen($scope) == 0) return null;
 
         if ($this->shouldValidateUser) {
-            if (!(new UserAccountRepository())->validateIdUserAccountAndIdIndividu($id_user_account, $id_individu)) {
+            if (!Authorizer::getUserAccountData($id_user_account)) {
                 return null;
             }
         }
