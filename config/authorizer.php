@@ -16,7 +16,7 @@ return [
             ]
         ],
         'remote' => [
-            'uri' => env('AUTHORIZER_REMOTE_URI'),
+            'authorizer_server_discovery_uri' => env('AUTHORIZER_REMOTE_URI'),
             'credential_provider' => fn() => Request::bearerToken(),
             'memory_storage' => [
                 'enabled' => env('AUTHORIZER_MEMORY_STORAGE_ENABLED', true),
