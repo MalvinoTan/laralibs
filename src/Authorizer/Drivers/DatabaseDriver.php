@@ -124,7 +124,12 @@ class DatabaseDriver extends AuthorizerDriver
 
     protected function fetchUserAccountData(string $user_id): ?array
     {
-        $user_data = UserAccount::find($user_id);
+        $user_data = UserAccount::find($user_id, [
+            'id as id_user_account',
+            'id_individu',
+            'username_miso',
+            'email_outlook'
+        ]);
 
         return $user_data?->toArray();
     }
