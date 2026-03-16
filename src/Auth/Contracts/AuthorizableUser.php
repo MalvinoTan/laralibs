@@ -2,6 +2,8 @@
 
 namespace PsiMikroskil\Laralibs\Auth\Contracts;
 
+use PsiMikroskil\Laralibs\Authorizer\DataTransferObjects\AuthorizerUserAccountData;
+
 interface AuthorizableUser extends DeprecatedAuthorizableUser
 {
     public function hasPermissions(array $permission): bool;
@@ -17,4 +19,6 @@ interface AuthorizableUser extends DeprecatedAuthorizableUser
     public function getPermissions(): array;
 
     public function getRoles(): array;
+
+    public function getAccountData(): ?AuthorizerUserAccountData;
 }

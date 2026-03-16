@@ -2,6 +2,7 @@
 
 namespace PsiMikroskil\Laralibs\Auth\Traits;
 
+use PsiMikroskil\Laralibs\Authorizer\DataTransferObjects\AuthorizerUserAccountData;
 use PsiMikroskil\Laralibs\Authorizer\Facades\Authorizer;
 
 trait CanAuthorizeUser
@@ -11,6 +12,11 @@ trait CanAuthorizeUser
     public function hasPermissions(...$permissions): bool
     {
         return Authorizer::userHasPermissions($this->getAuthIdentifier(), $permissions, $this->getAuthorizerClientId());
+    }
+
+    public function getAuthorizerClientId(): string
+    {
+        return $this->client_id;
     }
 
     public function hasRoles(...$roles): bool
@@ -43,8 +49,12 @@ trait CanAuthorizeUser
         Authorizer::clearCache($this->getAuthIdentifierName(), $this->getAuthorizerClientId());
     }
 
-    public function getAuthorizerClientId(): string
+    public function getAccountData(): ?AuthorizerUserAccountData
     {
-        return $this->client_id;
+        if (!$this->getAuthIdentifier()) {
+            return null;
+        }
+
+        return Authorizer::getUserAccountData($this->getAuthIdentifier());
     }
 }
