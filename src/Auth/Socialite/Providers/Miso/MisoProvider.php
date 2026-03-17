@@ -26,14 +26,11 @@ class MisoProvider extends AbstractProvider
     protected $usesPKCE = true;
 
     /**
-     * Determine if the provider is operating with state.
+     * Indicates if the session state should be utilized.
      *
-     * @return bool
+     * @var bool
      */
-    protected function usesState(): bool
-    {
-        return true;
-    }
+    protected $stateless = false;
 
     /**
      * The separating character for the requested scopes.
@@ -51,12 +48,9 @@ class MisoProvider extends AbstractProvider
 
     public function getMisoOpenIDConfigurationURI(): string
     {
-        return config('services.miso.base_uri') . '/.well-known/openid-configuration';
+        return rtrim(config('services.miso.base_uri'), "/") . '/.well-known/openid-configuration';
     }
 
-    /**
-     * @throws GuzzleException
-     */
     protected function getOpenIdConfiguration(): array
     {
         static $config;
@@ -73,9 +67,6 @@ class MisoProvider extends AbstractProvider
         });
     }
 
-    /**
-     * @throws GuzzleException
-     */
     protected function getAuthUrl($state): string
     {
         $config = $this->getOpenIdConfiguration();
@@ -111,9 +102,6 @@ class MisoProvider extends AbstractProvider
         return array_merge($fields, $this->parameters);
     }
 
-    /**
-     * @throws GuzzleException
-     */
     protected function getTokenUrl()
     {
         $config = $this->getOpenIdConfiguration();
