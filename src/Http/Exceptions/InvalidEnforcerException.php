@@ -8,7 +8,7 @@ use Throwable;
 class InvalidEnforcerException extends Exception
 {
     public function __construct(
-        string     $message = "Invalid Enforcer ! Enforcer class must implement EnforcerInterface.",
+        string     $message = "Invalid Enforcer ! Enforcer class must implement EnforcerContract.",
         int        $code = 500,
         ?Throwable $previous = null
     )

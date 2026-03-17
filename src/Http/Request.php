@@ -3,7 +3,7 @@
 namespace PsiMikroskil\Laralibs\Http;
 
 use Illuminate\Foundation\Http\FormRequest;
-use PsiMikroskil\Laralibs\Http\Contracts\RequestEnforcer;
+use PsiMikroskil\Laralibs\Http\Contracts\EnforcerContract;
 use PsiMikroskil\Laralibs\Http\Exceptions\InvalidEnforcerException;
 
 class Request extends FormRequest
@@ -18,7 +18,7 @@ class Request extends FormRequest
         if (isset($this->enforcer)) {
             $enforcer = new $this->enforcer();
 
-            if ($enforcer instanceof RequestEnforcer) {
+            if ($enforcer instanceof EnforcerContract) {
                 return $enforcer->handle($this);
             } else {
                 throw new InvalidEnforcerException();

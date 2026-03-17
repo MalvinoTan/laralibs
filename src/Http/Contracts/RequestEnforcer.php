@@ -4,13 +4,14 @@ namespace PsiMikroskil\Laralibs\Http\Contracts;
 
 use PsiMikroskil\Laralibs\Auth\Auth;
 use PsiMikroskil\Laralibs\Auth\Contracts\AuthorizableUser;
-use PsiMikroskil\Laralibs\Http\Request;
 
-abstract class RequestEnforcer
+/**
+ * @deprecated There's no need to use this class anymore, since you can just use the contract interface instead
+ * @see EnforcerContract
+ */
+abstract class RequestEnforcer implements EnforcerContract
 {
     protected ?AuthorizableUser $user;
-
-    abstract public function handle(Request $request): bool;
 
     public function __construct()
     {
